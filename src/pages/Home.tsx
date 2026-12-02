@@ -213,6 +213,7 @@ export const Home= () => {
         htmlLang={locale === 'nl' ? 'nl' : 'en'}
         hreflangAlternates={HOME_HREFLANG}
       />
+      <StructuredData type="WebSite" />
       <StructuredData type="LocalBusiness" data={{ reviews: reviewsData }} />
       <StructuredData type="FAQPage" data={{ faqs: homeFaqs }} />
 

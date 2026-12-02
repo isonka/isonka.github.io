@@ -4,6 +4,7 @@ import { openCookieSettings } from '../utils/consentTracking';
 import { homePath, isHomePath, localeHref } from '../i18n/locale';
 import { useLocale } from '../i18n/useLocale';
 import { LangSwitch } from './LangSwitch';
+import { socialProfiles } from '../data/business';
 import '../styles/Footer.css';
 
 export const Footer= () => {
@@ -63,6 +64,16 @@ export const Footer= () => {
             <li><a href="#" onClick={handleCookieSettings}>{t('footer.cookies')}</a></li>
           </ul>
         </nav>
+
+        <ul className="footer-social" aria-label={t('footer.socialAria')}>
+          {socialProfiles.map((profile) => (
+            <li key={profile.name}>
+              <a href={profile.url} target="_blank" rel="noopener noreferrer">
+                {profile.name}
+              </a>
+            </li>
+          ))}
+        </ul>
 
         <div className="footer-meta">
           <LangSwitch />

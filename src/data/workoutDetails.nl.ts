@@ -21,7 +21,7 @@ const reformerNl: WorkoutDetailData = {
       'Gids over Reformer pilates: hoe de slede werkt, de voordelen en voor wie het geschikt is. Boek lessen via de pagina Reformer pilates Amsterdam van PT7.',
     keywords:
       'wat is reformer pilates, voordelen reformer pilates, reformer vs matpilates, pilates reformer workout, core kracht pilates, flexibiliteit, houding verbeteren pilates',
-    canonical: 'https://www.pt7.nl/reformer-pilates-amsterdam/nl/',
+    canonical: 'https://www.pt7.nl/workouts/reformer-pilates/nl/',
     ogTitle: 'Wat is Reformer pilates? | Gids van PT7',
     ogDescription:
       'Hoe Reformer pilates werkt, voor wie het geschikt is en hoe het verschilt van matpilates. Boek lessen via de pagina Reformer pilates Amsterdam.',
@@ -55,7 +55,7 @@ const reformerNl: WorkoutDetailData = {
     ],
   },
   forWhom: {
-    title: 'Perfect voor',
+    title: 'Voor wie is Reformer pilates?',
     cards: [
       { heading: 'Beginners', description: 'Nieuw met pilates? Onze instructeurs bieden aanpassingen en begeleiding zodat je de basis veilig onder de knie krijgt.' },
       { heading: 'Sporters', description: 'Verbeter je prestaties met meer kracht in je core, meer flexibiliteit en minder kans op blessures.' },
@@ -144,7 +144,7 @@ const trxNl: WorkoutDetailData = {
       'Gids over TRX suspension training: hoe het werkt, de voordelen en voor wie het geschikt is. Boek lessen in Amsterdam via de pagina TRX training Amsterdam van PT7.',
     keywords:
       'TRX training Amsterdam, suspension training Amsterdam, TRX Museumplein, functionele fitness Amsterdam, krachttraining, balanstraining, TRX lessen',
-    canonical: 'https://www.pt7.nl/trx-training-amsterdam/nl/',
+    canonical: 'https://www.pt7.nl/workouts/trx/nl/',
     ogTitle: 'Wat is TRX suspension training? | Gids van PT7',
     ogDescription: 'Hoe TRX suspension training werkt en voor wie het geschikt is. Boek lessen via de pagina TRX training Amsterdam.',
   },
@@ -171,7 +171,7 @@ const trxNl: WorkoutDetailData = {
     ],
   },
   forWhom: {
-    title: 'Perfect voor',
+    title: 'Voor wie is TRX-training?',
     cards: [
       { heading: 'Wie sterker wil worden', description: 'Bouw slanke spieren en functionele kracht op zonder zware gewichten of machines.' },
       { heading: 'Sporters', description: 'Verbeter je sportprestaties met explosieve kracht, balans en blessurepreventie.' },
@@ -271,7 +271,7 @@ const functionalNl: WorkoutDetailData = {
     ],
   },
   forWhom: {
-    title: 'Perfect voor',
+    title: 'Voor wie is krachttraining?',
     cards: [
       { heading: 'Krachtdoelen', description: 'Bouw spieren op, vergroot je kracht en word op een functionele, praktische manier sterker.' },
       { heading: 'Sportprestaties', description: 'Verbeter je sportieve vermogen met bewegingen die direct bijdragen aan jouw sport.' },
@@ -362,7 +362,7 @@ const cardioNl: WorkoutDetailData = {
     ],
   },
   forWhom: {
-    title: 'Perfect voor',
+    title: 'Voor wie is cardiotraining?',
     cards: [
       { heading: 'Wie wil afvallen', description: 'Haal het maximale uit calorie- en vetverbranding met intensieve metabole training.' },
       { heading: 'Duursporters', description: 'Bouw cardiovasculaire capaciteit op voor hardlopen, fietsen of andere sporten.' },

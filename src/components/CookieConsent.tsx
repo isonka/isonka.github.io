@@ -77,9 +77,9 @@ export const CookieConsent= () => {
   return (
     <div className="pt7-consent" role="dialog" aria-modal="true" aria-labelledby="pt7-consent-title">
       <div className="pt7-consent-panel">
-        <h2 id="pt7-consent-title" className="pt7-consent-title">
+        <p id="pt7-consent-title" className="pt7-consent-title">
           {t('cookies.title')}
-        </h2>
+        </p>
         <p className="pt7-consent-text">
           <Trans
             t={t}

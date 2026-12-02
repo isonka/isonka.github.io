@@ -35,6 +35,7 @@ export const enCommon = {
   footer: {
     tag: 'Reformer Pilates & strength training · Museumplein Amsterdam',
     navAria: 'Footer',
+    socialAria: 'PT7 on social media',
     book: 'Book',
     pricing: 'Pricing',
     intro: 'Intro offer',

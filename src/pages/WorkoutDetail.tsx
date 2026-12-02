@@ -14,6 +14,11 @@ import '../styles/WorkoutDetail.css';
 import { MediumTail } from '../components/MediumTail';
 import { laneFromText } from '../lib/lanes';
 
+const GUIDE_LANDERS: Record<string, { path: string; noteKey: 'reformerLanderNote' | 'trxLanderNote' }> = {
+  'reformer-pilates': { path: '/reformer-pilates-amsterdam/', noteKey: 'reformerLanderNote' },
+  trx: { path: '/trx-training-amsterdam/', noteKey: 'trxLanderNote' },
+};
+
 export const WorkoutDetail= () => {
   const { t } = useTranslation('workout');
   const { slug } = useParams<{ slug: string }>();
@@ -33,7 +38,8 @@ export const WorkoutDetail= () => {
   }
 
   const isAnchorLink = (to: string) => to.startsWith('#');
-  const isReformerGuide = workout.slug === 'reformer-pilates';
+  // Guides whose classes are booked on a service lander: link there and point the Service schema at it.
+  const lander = GUIDE_LANDERS[workout.slug];
   // Guides that canonicalise to a service lander are not a language pair of their own.
   const selfCanonical = workout.seo.canonical === page.canonical;
   const serviceOffers = workout.classOptions.cards.map((card) => {
@@ -66,8 +72,8 @@ export const WorkoutDetail= () => {
           service: {
             name: workout.hero.title,
             description: workout.intro.lead,
-            serviceUrl: isReformerGuide
-              ? `${BASE_URL}${href('/reformer-pilates-amsterdam/')}`
+            serviceUrl: lander
+              ? `${BASE_URL}${href(lander.path)}`
               : `${BASE_URL}${page.path}`,
             areaServed: 'Amsterdam',
             offers: serviceOffers,
@@ -87,13 +93,13 @@ export const WorkoutDetail= () => {
       )}
       <Breadcrumbs items={[{ name: workout.breadcrumbName, path: page.path }]} />
 
-      {isReformerGuide && (
+      {lander && (
         <div className="workout-canonical-note">
           <p>
             <Trans
               t={t}
-              i18nKey="canonicalNote"
-              components={{ lander: <Link to={href('/reformer-pilates-amsterdam/')} /> }}
+              i18nKey={lander.noteKey}
+              components={{ lander: <Link to={href(lander.path)} /> }}
             />
           </p>
         </div>

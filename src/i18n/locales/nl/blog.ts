@@ -24,6 +24,7 @@ export const nlBlog: DeepStringify<EnBlog> = {
   post: {
     breadcrumb: 'Blog',
     byAuthor: 'Door {{author}}',
+    byAuthorLink: 'Door <profile>{{author}}</profile>',
     recent: 'Recente artikelen',
     aboutTitle: 'Over PT7',
     aboutText:
