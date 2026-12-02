@@ -55,6 +55,41 @@ export const enCommon = {
     copyright: '© {{year}} PT7 Amsterdam. All rights reserved.',
     websiteBy: 'Website by',
   },
+  videos: {
+    kicker: 'Filmed at the studio',
+    play: 'Play video',
+    pause: 'Pause video',
+    homeHero: {
+      title: 'Inside the studio',
+      text: 'Our studio on Van Baerlestraat sits across from the Stedelijk Museum on Museumplein: Reformers and Cadillacs, small groups of up to 5 and one-to-one sessions.',
+      name: 'Inside PT7 Pilates studio at Museumplein, Amsterdam',
+      description: 'A look inside PT7 on Van Baerlestraat, Amsterdam: the Reformer and Cadillac studio, the view over Museumplein, a small-group Reformer class and one-to-one coaching.',
+    },
+    reformerGroup: {
+      title: 'A small-group Reformer class',
+      text: 'Up to 5 people per class, so the instructor can watch and correct each of you. This is an evening group class at our Museumplein studio.',
+      name: 'Small-group Reformer Pilates class at PT7 Amsterdam',
+      description: 'An evening Reformer Pilates group class (max 5 people) at PT7 on Van Baerlestraat, Amsterdam.',
+    },
+    privatePilates: {
+      title: 'One-to-one sessions',
+      text: 'In a private session the instructor works hands-on with you on the Reformer and Cadillac, at your pace and around your goals.',
+      name: 'Private Pilates session at PT7 Amsterdam',
+      description: 'One-to-one Pilates coaching on the Reformer and Cadillac at PT7 on Van Baerlestraat, Amsterdam.',
+    },
+    academy: {
+      title: 'Inside the teacher training',
+      text: 'Trainees learn in the studio: theory with the course manual, hands-on cueing and practice teaching on the Reformer.',
+      name: 'PT7 Academy Reformer Pilates teacher training',
+      description: 'PT7 Academy trainees learning theory, hands-on cueing and Reformer practice at the PT7 studio in Amsterdam.',
+    },
+    strength: {
+      title: 'Strength training at PT7',
+      text: 'Suspension straps, dumbbells, bands and wall bars: functional strength work in small groups or one-to-one.',
+      name: 'Strength training at PT7 Amsterdam',
+      description: 'Functional strength training with suspension straps, dumbbells and bands at PT7 on Van Baerlestraat, Amsterdam.',
+    },
+  },
   moveBanner: {
     strong: 'Move postponed',
     full: ' · Fire at Olympisch Stadion · Classes continue at Van Baerlestraat · New date to follow',

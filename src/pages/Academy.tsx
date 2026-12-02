@@ -5,6 +5,7 @@ import { AcademyGraduates } from '../components/AcademyGraduates';
 import { AcademyInquiry } from '../components/AcademyInquiry';
 import { SEOHead } from '../components/SEOHead';
 import { StructuredData } from '../components/StructuredData';
+import { StudioVideo } from '../components/StudioVideo';
 import { AcademyEnrollButtons } from '../components/AcademyEnrollButtons';
 import {
   ACADEMY_URL_EN,
@@ -648,6 +649,8 @@ export const Academy= () => {
             </div>
           </div>
         </section>
+
+        <StudioVideo id="academy" />
 
         <AcademyGraduates locale={locale} />
 

@@ -58,6 +58,41 @@ export const nlCommon: DeepStringify<EnCommon> = {
     copyright: '© {{year}} PT7 Amsterdam. Alle rechten voorbehouden.',
     websiteBy: 'Website door',
   },
+  videos: {
+    kicker: 'Gefilmd in de studio',
+    play: 'Video afspelen',
+    pause: 'Video pauzeren',
+    homeHero: {
+      title: 'Binnen in de studio',
+      text: 'Onze studio aan de Van Baerlestraat ligt tegenover het Stedelijk Museum op het Museumplein: Reformers en Cadillacs, kleine groepen tot 5 personen en privésessies.',
+      name: 'Binnen in PT7 pilatesstudio aan het Museumplein, Amsterdam',
+      description: 'Een kijkje binnen bij PT7 aan de Van Baerlestraat, Amsterdam: de studio met Reformers en Cadillacs, het uitzicht op het Museumplein, een Reformer-groepsles en privécoaching.',
+    },
+    reformerGroup: {
+      title: 'Een Reformer-les in een kleine groep',
+      text: 'Maximaal 5 mensen per les, zodat de instructeur iedereen kan zien en corrigeren. Dit is een avondles in onze studio aan het Museumplein.',
+      name: 'Reformer pilates in een kleine groep bij PT7 Amsterdam',
+      description: 'Een Reformer-groepsles in de avond (max. 5 personen) bij PT7 aan de Van Baerlestraat, Amsterdam.',
+    },
+    privatePilates: {
+      title: 'Privésessies',
+      text: 'In een privésessie werkt de instructeur hands-on met je op de Reformer en Cadillac, in jouw tempo en gericht op jouw doelen.',
+      name: 'Privé pilatessessie bij PT7 Amsterdam',
+      description: 'Eén-op-één pilatescoaching op de Reformer en Cadillac bij PT7 aan de Van Baerlestraat, Amsterdam.',
+    },
+    academy: {
+      title: 'Binnen in de opleiding',
+      text: 'Trainees leren in de studio: theorie met de cursusmap, hands-on cueing en lesgeven op de Reformer.',
+      name: 'PT7 Academy Reformer pilates docentenopleiding',
+      description: 'Trainees van PT7 Academy leren theorie, hands-on cueing en Reformer-praktijk in de PT7-studio in Amsterdam.',
+    },
+    strength: {
+      title: 'Krachttraining bij PT7',
+      text: 'Suspension straps, dumbbells, banden en wandrekken: functionele krachttraining in kleine groepen of één-op-één.',
+      name: 'Krachttraining bij PT7 Amsterdam',
+      description: 'Functionele krachttraining met suspension straps, dumbbells en banden bij PT7 aan de Van Baerlestraat, Amsterdam.',
+    },
+  },
   moveBanner: {
     strong: 'Verhuizing uitgesteld',
     full: ' · Brand in het Olympisch Stadion · Lessen gaan door op de Van Baerlestraat · Nieuwe datum volgt',

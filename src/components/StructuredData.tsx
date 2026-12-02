@@ -57,9 +57,18 @@ interface StructuredDataProps {
     | 'FAQPage'
     | 'BreadcrumbList'
     | 'BlogPosting'
-    | 'Course';
+    | 'Course'
+    | 'VideoObject';
   data?: {
     reviews?: Review[];
+    video?: {
+      name: string;
+      description: string;
+      thumbnailUrl: string;
+      contentUrl: string;
+      uploadDate: string;
+      duration: string;
+    };
     person?: {
       name: string;
       jobTitle: string;
@@ -198,6 +207,21 @@ export const StructuredData = ({ type, data }: StructuredDataProps) => {
         knowsAbout: business.founder.knowsAbout,
       },
       sameAs: business.sameAs,
+    };
+  }
+
+  if (type === 'VideoObject' && data?.video) {
+    const v = data.video;
+    schema = {
+      '@context': 'https://schema.org',
+      '@type': 'VideoObject',
+      name: v.name,
+      description: v.description,
+      thumbnailUrl: v.thumbnailUrl,
+      contentUrl: v.contentUrl,
+      uploadDate: v.uploadDate,
+      duration: v.duration,
+      publisher: { '@id': SCHEMA_IDS.organization },
     };
   }
 
