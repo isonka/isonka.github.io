@@ -38,6 +38,7 @@ export const nlCommon: DeepStringify<EnCommon> = {
   footer: {
     tag: 'Reformer pilates & krachttraining · Museumplein Amsterdam',
     navAria: 'Footer',
+    socialAria: 'PT7 op sociale media',
     book: 'Boeken',
     pricing: 'Prijzen',
     intro: 'Introductie',

@@ -1,11 +1,12 @@
 import { useParams, Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import { Trans, useTranslation } from 'react-i18next';
 import { SEOHead } from '../components/SEOHead';
 import { StructuredData } from '../components/StructuredData';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { getBlogPostBySlug, getRecentPosts } from '../data/blog';
-import { BASE_URL } from '../data/business';
+import { BASE_URL, business, SCHEMA_IDS } from '../data/business';
+import { trainerProfiles } from '../data/trainers';
 import { dateLocale } from '../i18n/locale';
 import { useLocalizedPage } from '../i18n/useLocalizedPage';
 import { trackBlogPostView, trackBlogPostRead, trackPageView } from '../utils/gtmTracking';
@@ -53,6 +54,10 @@ export const BlogPost= () => {
     return <NotFound />;
   }
 
+  // "PT7 Team" posts are written by the founder; name her and link her profile.
+  const authorName = post.author === 'PT7 Team' ? business.founder.name : post.author;
+  const authorTrainer = trainerProfiles.find((trainer) => trainer.name === authorName);
+
   return (
     <>
       <SEOHead
@@ -75,7 +80,9 @@ export const BlogPost= () => {
             image: post.image,
             datePublished: post.date,
             dateModified: post.dateModified ?? post.date,
-            authorName: post.author === 'PT7 Team' ? 'Elif Arzu Ogan' : post.author,
+            authorName,
+            ...(authorTrainer ? { authorUrl: `${BASE_URL}/trainer/${authorTrainer.slug}/` } : {}),
+            ...(authorName === business.founder.name ? { authorId: SCHEMA_IDS.founder } : {}),
             keywords: post.keywords,
             url: page.canonical,
             inLanguage: locale,
@@ -107,7 +114,18 @@ export const BlogPost= () => {
                 })}
               </time>
               <span aria-hidden="true"> · </span>
-              <span>{t('post.byAuthor', { author: post.author })}</span>
+              <span>
+                {authorTrainer ? (
+                  <Trans
+                    t={t}
+                    i18nKey="post.byAuthorLink"
+                    values={{ author: authorName }}
+                    components={{ profile: <Link to={href(`/trainer/${authorTrainer.slug}/`)} rel="author" /> }}
+                  />
+                ) : (
+                  t('post.byAuthor', { author: authorName })
+                )}
+              </span>
             </p>
             <h1><MediumTail text={post.title} /></h1>
             {post.tags.length > 0 ? (

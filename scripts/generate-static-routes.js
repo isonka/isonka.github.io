@@ -19,7 +19,7 @@ const { baseUrl, shellPaths, canonicalOverrides, shellMeta } = JSON.parse(
 const fixedPageMeta = {
   '/nl/': {
     title: 'PT7 Pilates Amsterdam | Reformer lessen bij Museumplein',
-    description: 'PT7 is een boutique pilatesstudio aan het Museumplein (Amsterdam Zuid): Reformer pilates, kleine groepen (max. 5) en private sessies. Pilateslessen bij jou in de buurt in Oud-Zuid — online boeken.',
+    description: 'PT7 is een boutique pilatesstudio aan het Museumplein (Amsterdam Oud-Zuid): Reformer pilates, kleine groepen (max. 5) en private sessies. Pilateslessen bij jou in de buurt in Oud-Zuid — online boeken.',
   },
   '/classpass-offer/': {
     title: 'ClassPass Members: Exclusive Offer | PT7 Pilates Amsterdam',

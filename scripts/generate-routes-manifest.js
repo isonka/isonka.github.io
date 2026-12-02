@@ -24,6 +24,22 @@ if (malformed.length) {
   process.exit(1);
 }
 
+// GitHub Pages can only redirect these with a 200 page and a meta refresh; Firebase Hosting sends a real 301.
+// Every redirect-only route must have one there, so the two hosts agree.
+const firebaseRedirects = JSON.parse(fs.readFileSync(path.join(projectRoot, 'firebase.json'), 'utf8')).hosting.redirects ?? [];
+const missingRedirects = Object.entries(canonicalOverrides).filter(
+  ([from, to]) =>
+    !firebaseRedirects.some(
+      (r) => r.source === from && r.type === 301 && `${BASE_URL}${r.destination}` === to,
+    ),
+);
+if (missingRedirects.length) {
+  console.error(
+    `✗ firebase.json needs a 301 redirect for: ${missingRedirects.map(([from, to]) => `${from} → ${to}`).join(', ')}`,
+  );
+  process.exit(1);
+}
+
 const manifest = {
   generatedAt: new Date().toISOString(),
   baseUrl: BASE_URL,

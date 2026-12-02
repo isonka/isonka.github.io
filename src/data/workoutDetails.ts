@@ -142,7 +142,7 @@ export const workoutDetails: WorkoutDetailData[] = [
         'Guide to Reformer Pilates: how the carriage works, the benefits, and who it suits. Book classes on the Reformer Pilates Amsterdam page at PT7.',
       keywords:
         'what is reformer pilates, reformer pilates benefits, reformer vs mat pilates, pilates reformer workout, core strength pilates, flexibility training, posture correction pilates',
-      canonical: 'https://www.pt7.nl/reformer-pilates-amsterdam/',
+      canonical: 'https://www.pt7.nl/workouts/reformer-pilates/',
       ogTitle: 'What Is Reformer Pilates? | PT7 Guide',
       ogDescription:
         'How Reformer Pilates works, who it suits, and how it differs from mat. Book classes on the Reformer Pilates Amsterdam page.',
@@ -180,7 +180,7 @@ export const workoutDetails: WorkoutDetailData[] = [
       ],
     },
     forWhom: {
-      title: 'Perfect For',
+      title: 'Who Reformer Pilates Is For',
       cards: [
         { heading: 'Beginners', description: 'New to Pilates? Our instructors provide modifications and guidance to help you master the basics safely.' },
         { heading: 'Athletes', description: 'Enhance your performance with improved core strength, flexibility, and injury prevention.' },
@@ -267,7 +267,7 @@ export const workoutDetails: WorkoutDetailData[] = [
       title: 'What Is TRX Suspension Training? Guide | PT7',
       description: 'Guide to TRX suspension training: how it works, benefits, and who it suits. To book classes in Amsterdam, use the TRX Training Amsterdam page at PT7.',
       keywords: 'TRX training Amsterdam, suspension training Amsterdam, TRX Museumplein, functional fitness Amsterdam, strength training, balance training, TRX classes',
-      canonical: 'https://www.pt7.nl/trx-training-amsterdam/',
+      canonical: 'https://www.pt7.nl/workouts/trx/',
       ogTitle: 'What Is TRX Suspension Training? | PT7 Guide',
       ogDescription: 'How TRX suspension training works and who it suits. Book classes on the TRX Training Amsterdam page.',
       ogImage: '/assets/images/trx.webp',
@@ -297,7 +297,7 @@ export const workoutDetails: WorkoutDetailData[] = [
       ],
     },
     forWhom: {
-      title: 'Perfect For',
+      title: 'Who TRX Training Is For',
       cards: [
         { heading: 'Strength Seekers', description: 'Build lean muscle and functional power without heavy weights or machines.' },
         { heading: 'Athletes', description: 'Enhance sports performance with explosive power, balance, and injury prevention.' },
@@ -396,7 +396,7 @@ export const workoutDetails: WorkoutDetailData[] = [
       ],
     },
     forWhom: {
-      title: 'Perfect For',
+      title: 'Who Strength Training Is For',
       cards: [
         { heading: 'Strength Goals', description: 'Build muscle, increase power, and get stronger in functional, practical ways.' },
         { heading: 'Sports Performance', description: 'Enhance athletic ability with movements that directly translate to your sport.' },
@@ -488,7 +488,7 @@ export const workoutDetails: WorkoutDetailData[] = [
       ],
     },
     forWhom: {
-      title: 'Perfect For',
+      title: 'Who Cardio Training Is For',
       cards: [
         { heading: 'Weight Loss Goals', description: 'Maximize calorie burn and fat loss with high-intensity metabolic training.' },
         { heading: 'Endurance Athletes', description: 'Build cardiovascular capacity for running, cycling, or sports performance.' },

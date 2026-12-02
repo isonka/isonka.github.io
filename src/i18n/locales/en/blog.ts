@@ -21,6 +21,7 @@ export const enBlog = {
   post: {
     breadcrumb: 'Blog',
     byAuthor: 'By {{author}}',
+    byAuthorLink: 'By <profile>{{author}}</profile>',
     recent: 'Recent posts',
     aboutTitle: 'About PT7',
     aboutText:

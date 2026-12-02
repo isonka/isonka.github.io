@@ -74,6 +74,38 @@
   color: var(--ink, #1c1a18);
 }
 
+.footer-social {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.footer-social li {
+  margin: 0;
+}
+
+.footer-social a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line, #ddd5c6);
+  border-radius: var(--radius-pill, 999px);
+  color: var(--ink, #1c1a18);
+  text-decoration: none;
+  font-size: 14px;
+  line-height: 20px;
+  transition: background 0.15s ease;
+}
+
+.footer-social a:hover {
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--ink, #1c1a18);
+}
+
 .footer-meta {
   display: flex;
   flex-wrap: wrap;

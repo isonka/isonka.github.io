@@ -11,7 +11,15 @@ export const SCHEMA_IDS = {
   organization: `${BASE_URL}/#organization`,
   localBusiness: `${BASE_URL}/#localbusiness`,
   founder: `${BASE_URL}/#founder`,
+  website: `${BASE_URL}/#website`,
 } as const;
+
+/** Social profiles linked in the footer; also part of schema `sameAs`. */
+export const socialProfiles = [
+  { name: 'Instagram', url: 'https://www.instagram.com/pt7amsterdam' },
+  { name: 'Facebook', url: 'https://www.facebook.com/ptstudio7' },
+  { name: 'LinkedIn', url: 'https://www.linkedin.com/company/pt7' },
+] as const;
 
 export const business = {
   name: 'PT7 Pilates',
@@ -61,9 +69,7 @@ export const business = {
   ],
 
   sameAs: [
-    'https://www.instagram.com/pt7amsterdam',
-    'https://www.facebook.com/ptstudio7',
-    'https://www.linkedin.com/company/pt7',
+    ...socialProfiles.map((profile) => profile.url),
     'https://classpass.com/studios/pt7-amsterdam',
     'https://www.google.com/maps?cid=16450626326549634329',
     'https://www.mindbodyonline.com/explore/locations/pt-studio-7',

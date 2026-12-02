@@ -13,6 +13,10 @@ interface BlogPostingData {
   datePublished: string;
   dateModified: string;
   authorName: string;
+  /** Absolute URL of the author's trainer profile, when the author has one. */
+  authorUrl?: string;
+  /** Schema @id of the author, e.g. the founder's, so the posts join the Organization graph. */
+  authorId?: string;
   keywords: string[];
   /** Absolute URL of the post page (locale-specific). */
   url: string;
@@ -44,6 +48,7 @@ interface CourseData {
 interface StructuredDataProps {
   type:
     | 'Organization'
+    | 'WebSite'
     | 'LocalBusiness'
     | 'Service'
     | 'Product'
@@ -196,10 +201,23 @@ export const StructuredData = ({ type, data }: StructuredDataProps) => {
     };
   }
 
+  if (type === 'WebSite') {
+    schema = {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      '@id': SCHEMA_IDS.website,
+      name: business.name,
+      alternateName: business.alternateName,
+      url: `${baseUrl}/`,
+      inLanguage: ['en', 'nl'],
+      publisher: { '@id': SCHEMA_IDS.organization },
+    };
+  }
+
   if (type === 'LocalBusiness' && data?.reviews) {
     schema = {
       '@context': 'https://schema.org',
-      '@type': ['LocalBusiness', 'FitnessCenter', 'HealthAndBeautyBusiness', 'SportsActivityLocation'],
+      '@type': ['LocalBusiness', 'FitnessCenter', 'ExerciseGym', 'HealthAndBeautyBusiness', 'SportsActivityLocation'],
       '@id': SCHEMA_IDS.localBusiness,
       name: business.name,
       alternateName: business.alternateName,
@@ -413,7 +431,9 @@ export const StructuredData = ({ type, data }: StructuredDataProps) => {
       dateModified: bp.dateModified,
       author: {
         '@type': 'Person',
+        ...(bp.authorId ? { '@id': bp.authorId } : {}),
         name: bp.authorName,
+        ...(bp.authorUrl ? { url: bp.authorUrl } : {}),
       },
       publisher: {
         '@type': 'Organization',

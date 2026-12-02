@@ -8,6 +8,12 @@
       "**/.gitkeep",
       "screen/screen_display.mp4"
     ],
+    "redirects": [
+      { "source": "/index.html", "destination": "/", "type": 301 },
+      { "source": "/congrats.html", "destination": "/congrats/", "type": 301 },
+      { "source": "/pregnancy-pilates-amsterdam", "destination": "/prenatal-pilates-amsterdam/", "type": 301 },
+      { "source": "/pregnancy-pilates-amsterdam/", "destination": "/prenatal-pilates-amsterdam/", "type": 301 }
+    ],
     "rewrites": [
       {
         "source": "/api/**",
