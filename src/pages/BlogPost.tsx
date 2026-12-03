@@ -7,7 +7,7 @@ import { Breadcrumbs } from '../components/Breadcrumbs';
 import { getBlogPostBySlug, getRecentPosts } from '../data/blog';
 import { BASE_URL, business, SCHEMA_IDS } from '../data/business';
 import { trainerProfiles } from '../data/trainers';
-import { dateLocale } from '../i18n/locale';
+import { blogSlugFromParam, dateLocale } from '../i18n/locale';
 import { useLocalizedPage } from '../i18n/useLocalizedPage';
 import { trackBlogPostView, trackBlogPostRead, trackPageView } from '../utils/gtmTracking';
 import { NotFound } from './NotFound';
@@ -17,7 +17,9 @@ import { blogSeoTitle } from '../data/blog';
 
 export const BlogPost= () => {
   const { t } = useTranslation('blog');
-  const { slug } = useParams<{ slug: string }>();
+  const { slug: param } = useParams<{ slug: string }>();
+  // A Dutch post may have its own address (/blog/<dutch slug>/); the post itself is found by its slug
+  const slug = param ? blogSlugFromParam(param) : undefined;
   const page = useLocalizedPage(`/blog/${slug}/`);
   const { href, locale } = page;
   const post = slug ? getBlogPostBySlug(slug, locale) : undefined;

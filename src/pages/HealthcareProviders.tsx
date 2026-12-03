@@ -191,8 +191,8 @@ export const HealthcareProviders= () => {
               <h3>{t('related.title')}</h3>
               <p>
                 <Link to={href('/reformer-pilates-amsterdam/')}>{t('related.reformer')}</Link> ·{' '}
-                <Link to={href('/trainer/elif/')}>{t('related.elif')}</Link> ·{' '}
-                <Link to={href('/trainer/goknur/')}>{t('related.goknur')}</Link>
+                <Link to={href('/trainer/elif-arzu-ogan/')}>{t('related.elif')}</Link> ·{' '}
+                <Link to={href('/trainer/goknur-dipli/')}>{t('related.goknur')}</Link>
               </p>
             </div>
             <Link to={href('/')} className="back-link">{t('related.back')}</Link>

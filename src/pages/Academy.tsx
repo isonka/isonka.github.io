@@ -327,7 +327,7 @@ export const Academy= () => {
                   <p className="academy-proof-meta">
                     <Link to={localeHref('/blog/career-change-banker-to-pilates-instructor/', locale)}>{t('proof.guide')}</Link>
                     <span aria-hidden="true"> · </span>
-                    {t('proof.courseLead')} <Link to={localeHref('/trainer/elif/', locale)}>Elif Arzu Ogan</Link>
+                    {t('proof.courseLead')} <Link to={localeHref('/trainer/elif-arzu-ogan/', locale)}>Elif Arzu Ogan</Link>
                   </p>
                 </div>
               </div>
@@ -418,7 +418,7 @@ export const Academy= () => {
                       i18nKey="audience.careerChangers.text"
                       components={{
                         guide: <Link to={localeHref('/blog/career-change-banker-to-pilates-instructor/', locale)} />,
-                        elif: <Link to={localeHref('/trainer/elif/', locale)} />,
+                        elif: <Link to={localeHref('/trainer/elif-arzu-ogan/', locale)} />,
                       }}
                     />
                   </p>

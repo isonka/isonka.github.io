@@ -178,7 +178,7 @@ export const PrenatalPilatesAmsterdam= () => {
               <Trans t={t} i18nKey="specialists.intro" components={{ pricing: <Link to={href('/pricing/')} /> }} />
             </p>
             <div className="service-trainers-strip">
-              <Link to={href('/trainer/elif/')} className="service-trainer-card">
+              <Link to={href('/trainer/elif-arzu-ogan/')} className="service-trainer-card">
                 <img
                   src="/assets/images/elif.webp"
                   alt={t('specialists.elifAlt')}
@@ -192,7 +192,7 @@ export const PrenatalPilatesAmsterdam= () => {
                   <p>{t('specialists.elifRole')}</p>
                 </div>
               </Link>
-              <Link to={href('/trainer/goknur/')} className="service-trainer-card">
+              <Link to={href('/trainer/goknur-dipli/')} className="service-trainer-card">
                 <img
                   src="/assets/images/goknur.webp"
                   alt={t('specialists.goknurAlt')}

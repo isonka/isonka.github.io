@@ -141,35 +141,35 @@ const fixedPageMeta = {
     title: 'Ladder Barrel for Sale | PT7 Pilates Amsterdam',
     description: 'Professional Pilates Ladder Barrel for sale. Specs and ordering for home or studio use. Sold by PT7; not used in our client training sessions.',
   },
-  '/trainer/elif/': {
+  '/trainer/elif-arzu-ogan/': {
     title: 'Elif Arzu Ogan | Owner & Master Instructor | PT7 Pilates',
     description: 'Elif Arzu Ogan, owner and master instructor at PT7 Amsterdam. 15+ years of Pilates expertise at Museumplein. Book a session with Elif.',
   },
-  '/trainer/gokben/': {
+  '/trainer/gokben-oztekin/': {
     title: 'Gökben Öztekin | Pilates Instructor | PT7 Pilates Amsterdam',
     description: 'Gökben Öztekin, certified Pilates instructor at PT7 Museumplein Amsterdam. Expert in Reformer Pilates and small group classes.',
   },
-  '/trainer/goknur/': {
+  '/trainer/goknur-dipli/': {
     title: 'Göknur Dipli | Pilates Instructor | PT7 Pilates Amsterdam',
     description: 'Göknur Dipli, certified Pilates instructor at PT7 Museumplein Amsterdam. Specialist in Reformer Pilates and one-on-one training.',
   },
-  '/trainer/gulce/': {
+  '/trainer/gulce-koc/': {
     title: 'Gülce Koç | Pilates Instructor | PT7 Pilates Amsterdam',
     description: 'Gülce Koç, certified Pilates instructor at PT7 Museumplein Amsterdam. Expert guidance in Reformer Pilates and functional training.',
   },
-  '/trainer/lal/': {
+  '/trainer/lal-avgen/': {
     title: 'Lal Avgen | Pilates Instructor | PT7 Pilates Amsterdam',
     description: 'Lal Avgen, certified Pilates instructor at PT7 Museumplein Amsterdam. Specialised in Reformer Pilates and strength training.',
   },
-  '/trainer/nisan/': {
+  '/trainer/nisan-atalay/': {
     title: 'Nisan Atalay | Pilates Instructor | PT7 Pilates Amsterdam',
     description: 'Nisan Atalay, certified Pilates instructor at PT7 Museumplein Amsterdam. Expert in Reformer Pilates, TRX, and small group classes.',
   },
-  '/trainer/kelly/': {
+  '/trainer/kelly-tin/': {
     title: 'Kelly Tin | Pilates Instructor | PT7 Pilates Amsterdam',
     description: 'Kelly Tin, certified Reformer Pilates instructor at PT7 Museumplein Amsterdam. English- and Dutch-speaking coach with a strength and HIIT background.',
   },
-  '/trainer/gamze/': {
+  '/trainer/gamze-karadag/': {
     title: 'E. Gamze Karadağ | Pilates Instructor | PT7 Pilates Amsterdam',
     description: 'E. Gamze Karadağ, certified Reformer Pilates instructor at PT7 Museumplein Amsterdam. Yoga background and PT7 Academy graduate.',
   },

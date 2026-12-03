@@ -50,3 +50,29 @@ test('slugs and image file names', () => {
   }
   assert.deepEqual(rules.IMAGE_TYPES['image/png'], ['.png']);
 });
+
+test('Dutch blog page slugs', () => {
+  const post = (slug, pageSlug = slug) => ({ slug, pageSlug });
+  const en = [post('pilates-for-men'), post('prices-2026')];
+  // Without a Dutch slug a post stays at /blog/<slug>/nl/ and needs no entry
+  assert.deepEqual(rules.checkPageSlugs(en, [post('pilates-for-men'), post('prices-2026')]), []);
+  assert.deepEqual(rules.checkPageSlugs(en, [post('pilates-for-men', 'pilates-voor-mannen'), post('prices-2026')]), [
+    { slug: 'pilates-for-men', nl: 'pilates-voor-mannen' },
+  ]);
+  // A Dutch slug may not take another post's address, nor another Dutch post's
+  assert.throws(() => rules.checkPageSlugs(en, [post('pilates-for-men', 'prices-2026'), post('prices-2026')]), /already taken/);
+  assert.throws(() => rules.checkPageSlugs(en, [post('pilates-for-men', 'x'), post('prices-2026', 'x')]), /already taken/);
+  assert.throws(() => rules.checkPageSlugs(en, [post('pilates-for-men', '../x'), post('prices-2026')]), /unusable/);
+  assert.throws(() => rules.checkPageSlugs([post('pilates-for-men', 'other')], []), /not supported/);
+});
+
+test('links to a Dutch post use its own address', () => {
+  const paths = [{ slug: 'pilates-for-men', nl: 'pilates-voor-mannen' }];
+  assert.equal(
+    rules.dutchBlogLinks('<a href="/blog/pilates-for-men/nl/">a</a> <a href="/blog/pilates-for-men/nl/#faq">b</a>', paths),
+    '<a href="/blog/pilates-voor-mannen/">a</a> <a href="/blog/pilates-voor-mannen/#faq">b</a>',
+  );
+  // English links and posts without a Dutch slug are left alone
+  assert.equal(rules.dutchBlogLinks('<a href="/blog/pilates-for-men/">a</a> <a href="/blog/x/nl/">b</a>', paths),
+    '<a href="/blog/pilates-for-men/">a</a> <a href="/blog/x/nl/">b</a>');
+});

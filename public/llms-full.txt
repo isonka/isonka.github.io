@@ -54,14 +54,14 @@ Professional-grade Pilates equipment including:
 Equipment sales: PT7 is the official Sole Pilates dealer in the Netherlands. Listed prices (excluding customs duty, shipping and VAT): Reformer EUR 1,900; Tower Reformer EUR 2,300; Cadillac EUR 2,700; Wunda Chair EUR 1,200; Ladder Barrel EUR 1,200. Contact info@pt7.nl for the final price; see https://www.pt7.nl/equipment/.
 
 ### Trainers
-- **Elif Arzu Ogan**: Owner & Master Instructor, 15+ years experience, Polestar Pilates certified, Strength Training specialist, https://www.pt7.nl/trainer/elif/
-- **Göknur Dipli**: Senior Instructor & Mentor, Senior Polestar Pilates certified, Strength Training specialist, https://www.pt7.nl/trainer/goknur/
-- **Gökben Öztekin**: Senior Instructor, Basi Pilates certified, Reformer Pilates expert, https://www.pt7.nl/trainer/gokben/
-- **Gülce Koç**: Junior Instructor, Reformer Pilates (PT7 Academy graduate), https://www.pt7.nl/trainer/gulce/
-- **Lal Avgen**: Junior Instructor, Reformer Pilates (PT7 Academy graduate), https://www.pt7.nl/trainer/lal/
-- **Nisan Atalay**: Junior Instructor, Reformer Pilates (PT7 Academy graduate); English, Turkish, Dutch, https://www.pt7.nl/trainer/nisan/
-- **Kelly Tin**: Junior Instructor, Reformer Pilates (PT7 Academy graduate); English, Dutch; strength & HIIT background, https://www.pt7.nl/trainer/kelly/
-- **E. Gamze Karadağ**: Junior Instructor, Reformer Pilates (PT7 Academy graduate); English, Turkish; yoga background, https://www.pt7.nl/trainer/gamze/
+- **Elif Arzu Ogan**: Owner & Master Instructor, 15+ years experience, Polestar Pilates certified, Strength Training specialist, https://www.pt7.nl/trainer/elif-arzu-ogan/
+- **Göknur Dipli**: Senior Instructor & Mentor, Senior Polestar Pilates certified, Strength Training specialist, https://www.pt7.nl/trainer/goknur-dipli/
+- **Gökben Öztekin**: Senior Instructor, Basi Pilates certified, Reformer Pilates expert, https://www.pt7.nl/trainer/gokben-oztekin/
+- **Gülce Koç**: Junior Instructor, Reformer Pilates (PT7 Academy graduate), https://www.pt7.nl/trainer/gulce-koc/
+- **Lal Avgen**: Junior Instructor, Reformer Pilates (PT7 Academy graduate), https://www.pt7.nl/trainer/lal-avgen/
+- **Nisan Atalay**: Junior Instructor, Reformer Pilates (PT7 Academy graduate); English, Turkish, Dutch, https://www.pt7.nl/trainer/nisan-atalay/
+- **Kelly Tin**: Junior Instructor, Reformer Pilates (PT7 Academy graduate); English, Dutch; strength & HIIT background, https://www.pt7.nl/trainer/kelly-tin/
+- **E. Gamze Karadağ**: Junior Instructor, Reformer Pilates (PT7 Academy graduate); English, Turkish; yoga background, https://www.pt7.nl/trainer/gamze-karadag/
 
 ### Pricing & Packages
 Private Reformer sessions start at EUR 70 (junior single). A 20-class pack brings the junior rate to EUR 60 per class. Senior single EUR 80 (20-pack EUR 70); master single EUR 85 (20-pack EUR 75). Duo from EUR 50 per person. Amsterdam boutique private sessions often run EUR 90–120. Group classes and memberships: https://www.pt7.nl/pricing/. MindBody checkout is the source of truth.
@@ -195,14 +195,14 @@ PT7 Academy is the teacher-training arm of PT7. Training happens inside the work
 - Cardio Training: https://www.pt7.nl/workouts/cardio/
 
 ### Trainer Profiles
-- Elif Arzu Ogan: https://www.pt7.nl/trainer/elif/
-- Gökben Öztekin: https://www.pt7.nl/trainer/gokben/
-- Göknur Dipli: https://www.pt7.nl/trainer/goknur/
-- Gülce Koç: https://www.pt7.nl/trainer/gulce/
-- Lal Avgen: https://www.pt7.nl/trainer/lal/
-- Nisan Atalay: https://www.pt7.nl/trainer/nisan/
-- Kelly Tin: https://www.pt7.nl/trainer/kelly/
-- E. Gamze Karadağ: https://www.pt7.nl/trainer/gamze/
+- Elif Arzu Ogan: https://www.pt7.nl/trainer/elif-arzu-ogan/
+- Gökben Öztekin: https://www.pt7.nl/trainer/gokben-oztekin/
+- Göknur Dipli: https://www.pt7.nl/trainer/goknur-dipli/
+- Gülce Koç: https://www.pt7.nl/trainer/gulce-koc/
+- Lal Avgen: https://www.pt7.nl/trainer/lal-avgen/
+- Nisan Atalay: https://www.pt7.nl/trainer/nisan-atalay/
+- Kelly Tin: https://www.pt7.nl/trainer/kelly-tin/
+- E. Gamze Karadağ: https://www.pt7.nl/trainer/gamze-karadag/
 
 ### Equipment Information (for sale)
 - Reformer: https://www.pt7.nl/equipment/reformer/

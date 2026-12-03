@@ -8,33 +8,13 @@ import { Reveal } from '../components/Reveal';
 import { PHOTO_FOCUS } from '../data/photoFocus';
 import { trainersFor } from '../data/localized';
 import { trainerRole } from '../data/trainerRoles';
+import { RELATED_LINKS_BY_TRAINER, RELATED_LINK_PATHS } from '../data/trainerLinks';
 import { useLocalizedPage } from '../i18n/useLocalizedPage';
 import { trackPageView } from '../utils/gtmTracking';
 import { NotFound } from './NotFound';
 import '../styles/Trainer.css';
 import { MediumTail } from '../components/MediumTail';
 import { laneFromText } from '../lib/lanes';
-
-type RelatedLinkKey = 'reformer' | 'academyTraining' | 'prenatal' | 'strength' | 'academyBecome';
-
-const RELATED_LINK_PATHS: Record<RelatedLinkKey, string> = {
-  reformer: '/reformer-pilates-amsterdam/',
-  academyTraining: '/academy/',
-  prenatal: '/prenatal-pilates-amsterdam/',
-  strength: '/workouts/functional-training/',
-  academyBecome: '/academy/',
-};
-
-const RELATED_LINKS_BY_TRAINER: Record<string, RelatedLinkKey[]> = {
-  elif: ['reformer', 'academyTraining', 'prenatal'],
-  gokben: ['reformer'],
-  goknur: ['reformer', 'strength'],
-  gulce: ['reformer', 'academyBecome'],
-  lal: ['reformer', 'academyBecome'],
-  nisan: ['reformer', 'academyBecome'],
-  kelly: ['reformer', 'academyBecome'],
-  gamze: ['reformer', 'academyBecome'],
-};
 
 export const TrainerDetail= () => {
   const { t } = useTranslation('instructors');
@@ -80,7 +60,7 @@ export const TrainerDetail= () => {
             worksFor: 'PT7 Pilates',
             knowsAbout: trainer.specialties,
             hasCredential: trainer.qualifications,
-            sameAs: trainer.slug === 'elif'
+            sameAs: trainer.slug === 'elif-arzu-ogan'
               ? ['https://www.instagram.com/pt7amsterdam', 'https://www.polestarpilates.nl/']
               : ['https://www.instagram.com/pt7amsterdam'],
           },

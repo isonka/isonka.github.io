@@ -9,12 +9,12 @@
  * Until then, tune focus points so the face stays centered in circular crops.
  */
 export const PHOTO_FOCUS: Record<string, string> = {
-  elif: '42% 18%',
-  gokben: '48% 18%',
-  goknur: '50% 16%',
-  gulce: '58% 16%',
-  lal: '50% 18%',
-  nisan: '48% 16%',
-  kelly: '45% 18%',
-  gamze: '50% 18%',
+  'elif-arzu-ogan': '42% 18%',
+  'gokben-oztekin': '48% 18%',
+  'goknur-dipli': '50% 16%',
+  'gulce-koc': '58% 16%',
+  'lal-avgen': '50% 18%',
+  'nisan-atalay': '48% 16%',
+  'kelly-tin': '45% 18%',
+  'gamze-karadag': '50% 18%',
 };
