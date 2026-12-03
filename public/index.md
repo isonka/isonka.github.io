@@ -9,7 +9,7 @@ Boutique Pilates and one-on-one training studio in Museumplein, Amsterdam.
 - Announcement: <https://www.pt7.nl/blog/pt-7-moves-to-olympisch-stadion/>
 - Services: Reformer Pilates, TRX, Strength Training, Cardio
 - Formats: Private sessions and small groups (max 5 participants)
-- Founded: 2009 in Türkiye; Amsterdam studio since 2023
+- Founded: 2009; Amsterdam studio since 2023
 - Experience: 15+ years
 - Booking: website (MindBody) or ClassPass
 - Teacher training: PT7 Academy 300-hour Reformer Pilates Instructor Course
