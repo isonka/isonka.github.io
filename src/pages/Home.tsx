@@ -5,6 +5,7 @@ import { AcademyUrgencyBanner } from '../components/AcademyUrgencyBanner';
 import { OpeningOfferHomeBanner } from '../components/OpeningOfferHomeBanner';
 import { SEOHead } from '../components/SEOHead';
 import { StructuredData } from '../components/StructuredData';
+import { StudioVideo } from '../components/StudioVideo';
 import { trackPageView, trackPhoneClick, trackEmailClick, trackSocialClick } from '../utils/gtmTracking';
 import { trackFBPageView, trackFBPhoneClick, trackFBEmailClick, trackFBWhatsAppClick, trackFBBookingClick } from '../utils/fbPixelTracking';
 import { workouts } from '../data/workouts';
@@ -389,6 +390,8 @@ export const Home= () => {
           </div>
         </div>
       </section>
+
+      <StudioVideo id="homeHero" />
 
       <section id="trainers" className="home-section home-team">
         <p className="home-kicker">{t('trainers.kicker')}</p>

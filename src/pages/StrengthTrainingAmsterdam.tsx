@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { SEOHead } from '../components/SEOHead';
 import { StructuredData } from '../components/StructuredData';
+import { StudioVideo } from '../components/StudioVideo';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { Reveal } from '../components/Reveal';
 import { ServiceTrustBand } from '../components/ServiceTrustBand';
@@ -110,6 +111,8 @@ export const StrengthTrainingAmsterdam = () => {
             </p>
           </div>
         </Reveal>
+
+        <StudioVideo id="strength" />
 
         <Reveal className="service-section">
           <div className="service-container">

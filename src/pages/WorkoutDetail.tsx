@@ -3,6 +3,8 @@ import { useEffect } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { SEOHead } from '../components/SEOHead';
 import { StructuredData } from '../components/StructuredData';
+import { StudioVideo } from '../components/StudioVideo';
+import type { VideoId } from '../data/videos';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { trackPageView } from '../utils/gtmTracking';
 import { ensureHealcodeLoaded } from '../utils/healcode';
@@ -13,6 +15,11 @@ import { NotFound } from './NotFound';
 import '../styles/WorkoutDetail.css';
 import { MediumTail } from '../components/MediumTail';
 import { laneFromText } from '../lib/lanes';
+
+const GUIDE_VIDEOS: Record<string, VideoId> = {
+  'reformer-pilates': 'reformerGroup',
+  'functional-training': 'strength',
+};
 
 const GUIDE_LANDERS: Record<string, { path: string; noteKey: 'reformerLanderNote' | 'trxLanderNote' }> = {
   'reformer-pilates': { path: '/reformer-pilates-amsterdam/', noteKey: 'reformerLanderNote' },
@@ -155,6 +162,8 @@ export const WorkoutDetail= () => {
             <h2><MediumTail text={workout.intro.title} /></h2>
             <p className="lead">{workout.intro.lead}</p>
           </section>
+
+          {GUIDE_VIDEOS[workout.slug] && <StudioVideo id={GUIDE_VIDEOS[workout.slug]} />}
 
           {workout.equipmentGallery && (
             <section className="equipment-gallery-section">
