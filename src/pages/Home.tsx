@@ -130,7 +130,7 @@ function TrainerTile({
         <span className={`lane-stripe lane-stripe-sm lane-${laneFromText(specialties)}`} aria-hidden="true" />
         <span className="home-person-copy">
           <span className="home-person-title">{trainer.name}</span>
-          <span className="home-person-role">{trainerRole(trainer.id, locale)}</span>
+          <span className="home-person-role">{trainerRole(slug, locale)}</span>
         </span>
       </span>
     </Link>

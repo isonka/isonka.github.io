@@ -205,6 +205,13 @@ function checkPageSlugs(en, nl) {
   return paths;
 }
 
+// href="/blog/<slug>/nl/..." -> href="/blog/<dutch slug>/..." for posts with a Dutch slug (an anchor stays)
+function dutchBlogLinks(html, paths) {
+  let out = html;
+  for (const { slug, nl } of paths) out = out.split(`href="/blog/${slug}/nl/`).join(`href="/blog/${nl}/`);
+  return out;
+}
+
 async function fetchContent() {
   const key = (process.env.SITE_BUILD_KEY || '').trim();
   if (!key) fail('SITE_BUILD_KEY is not set (every build needs it: pt7-academy docs/DEPLOY_GCP.md)');
@@ -235,6 +242,8 @@ async function fetchContent() {
   } catch (error) {
     fail(error.message);
   }
+  // Posts link to each other by the old Dutch address (/blog/<slug>/nl/), which now 301s: link the page itself
+  for (const lang of LANGS) for (const p of content[lang].blog) p.content = dutchBlogLinks(p.content, blogPaths);
   fs.rmSync(OUT_DIR, { recursive: true, force: true });
   fs.mkdirSync(OUT_DIR, { recursive: true });
   for (const lang of LANGS) {
@@ -266,7 +275,7 @@ function copyImages() {
 }
 
 // The blog filter, slug and image rules, for scripts/test/site-content.test.js
-export const rules = { BLOG_HTML, SLUG, SITE_IMAGE, IMAGE_TYPES, checkPageSlugs };
+export const rules = { BLOG_HTML, SLUG, SITE_IMAGE, IMAGE_TYPES, checkPageSlugs, dutchBlogLinks };
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const command = process.argv[2];

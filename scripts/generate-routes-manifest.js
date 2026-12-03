@@ -2,6 +2,10 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { routes, shellPaths, prerenderPaths, canonicalOverrides, shellMeta, BASE_URL } from '../site/routes.ts';
+import { trainerProfiles } from '../src/data/trainers.ts';
+import { PHOTO_FOCUS } from '../src/data/photoFocus.ts';
+import { NAMED_TRAINER_SLUGS } from '../src/data/trainerRoles.ts';
+import { RELATED_LINKS_BY_TRAINER } from '../src/data/trainerLinks.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.join(__dirname, '..');
@@ -52,6 +56,19 @@ if (deadEnds.length || hidden.length) {
   }
   if (hidden.length) console.error(`✗ firebase.json redirects pages this build has: ${hidden.join(', ')}`);
   console.error('  (A new trainer or Dutch blog slug in the database and these redirects must change together.)');
+  process.exit(1);
+}
+
+// Roles, photo crops and related links are keyed by trainer slug: a slug the database doesn't have would silently
+// fall back (a senior shown as junior, a page without its links)
+const trainerSlugs = new Set(trainerProfiles.map((t) => t.slug));
+const unknownTrainers = [
+  ...NAMED_TRAINER_SLUGS.map((slug) => `${slug} (src/data/trainerRoles.ts)`),
+  ...Object.keys(PHOTO_FOCUS).map((slug) => `${slug} (src/data/photoFocus.ts)`),
+  ...Object.keys(RELATED_LINKS_BY_TRAINER).map((slug) => `${slug} (src/data/trainerLinks.ts)`),
+].filter((entry) => !trainerSlugs.has(entry.split(' ')[0]));
+if (unknownTrainers.length) {
+  console.error(`✗ Trainer slugs the database doesn't have: ${unknownTrainers.join(', ')}`);
   process.exit(1);
 }
 
