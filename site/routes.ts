@@ -175,15 +175,14 @@ const EQUIPMENT_OVERRIDES: Record<string, Partial<SitemapEntry>> = {
   reformer: { lastmod: '2026-09-14' },
 };
 
-const TRAINER_SITEMAP: SitemapEntry = { lastmod: '2026-03-10', changefreq: 'monthly', priority: '0.7' };
+// Trainer pages moved to full-name addresses on 2026-12-03 (301s in firebase.json)
+const TRAINER_SITEMAP: SitemapEntry = { lastmod: '2026-12-03', changefreq: 'monthly', priority: '0.7' };
 const TRAINER_OVERRIDES: Record<string, Partial<SitemapEntry>> = {
-  elif: { image: image('elif.webp', 'Elif Arzu Ogan - Owner & Master Instructor PT7') },
-  kelly: {
-    lastmod: '2026-10-24',
+  'elif-arzu-ogan': { image: image('elif.webp', 'Elif Arzu Ogan - Owner & Master Instructor PT7') },
+  'kelly-tin': {
     image: image('kelly.webp', 'Kelly Tin - Reformer Pilates Instructor PT7'),
   },
-  gamze: {
-    lastmod: '2026-08-23',
+  'gamze-karadag': {
     image: image('gamze.webp', 'E. Gamze Karadağ - Reformer Pilates Instructor PT7'),
   },
 };
@@ -228,11 +227,13 @@ const workoutRoutes = (details: typeof workoutDetails, nl: boolean): Route[] =>
     };
   });
 
+// A Dutch post with its own slug lives at /blog/<dutch slug>/ (scripts/site-content.js checks it is free)
 const blogRoutes = (posts: typeof blogPosts, nl: boolean): Route[] =>
   posts.map((post) => {
     const enPath = `/blog/${post.slug}/`;
+    const dutchPath = post.pageSlug !== post.slug ? `/blog/${post.pageSlug}/` : nlPath(enPath);
     return {
-      path: nl ? nlPath(enPath) : enPath,
+      path: nl ? dutchPath : enPath,
       prerender: true,
       sitemap: {
         ...BLOG_SITEMAP,

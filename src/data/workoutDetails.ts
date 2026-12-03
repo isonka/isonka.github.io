@@ -116,7 +116,7 @@ export interface WorkoutDetailData {
 }
 
 const elifCard: TrainerCard = {
-  slug: 'elif',
+  slug: 'elif-arzu-ogan',
   name: 'Elif Arzu Ogan',
   cert: '',
   description: '15+ years experience',
@@ -125,7 +125,7 @@ const elifCard: TrainerCard = {
 };
 
 const goknurCard: TrainerCard = {
-  slug: 'goknur',
+  slug: 'goknur-dipli',
   name: 'Göknur Dipli',
   cert: '',
   description: '12+ years experience',
@@ -241,7 +241,7 @@ export const workoutDetails: WorkoutDetailData[] = [
       cards: [
         { ...elifCard, cert: 'Senior Polestar Pilates Instructor', description: '15+ years experience, specializing in injury recovery and spinal health', imageAlt: 'Elif Arzu Ogan - Reformer Pilates Instructor' },
         { ...goknurCard, cert: 'Senior Polestar Pilates Instructor', description: '12+ years experience in Reformer Pilates and strength training', imageAlt: 'Göknur Dipli - Reformer Pilates Instructor' },
-        { slug: 'gokben', name: 'Gökben Öztekin', cert: 'Basi Pilates Instructor', description: 'Pilates Instructor', image: '/assets/images/gokben.webp', imageAlt: 'Gökben Öztekin - Basi Pilates Instructor' },
+        { slug: 'gokben-oztekin', name: 'Gökben Öztekin', cert: 'Basi Pilates Instructor', description: 'Pilates Instructor', image: '/assets/images/gokben.webp', imageAlt: 'Gökben Öztekin - Basi Pilates Instructor' },
       ],
     },
     faq: [

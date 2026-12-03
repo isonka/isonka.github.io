@@ -80,7 +80,7 @@ export const TrainerDetail= () => {
             worksFor: 'PT7 Pilates',
             knowsAbout: trainer.specialties,
             hasCredential: trainer.qualifications,
-            sameAs: trainer.slug === 'elif'
+            sameAs: trainer.slug === 'elif-arzu-ogan'
               ? ['https://www.instagram.com/pt7amsterdam', 'https://www.polestarpilates.nl/']
               : ['https://www.instagram.com/pt7amsterdam'],
           },

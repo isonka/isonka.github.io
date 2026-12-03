@@ -195,7 +195,7 @@ export const Chatbot= () => {
         instructorReason = t('chatbot.rec.rehabReason');
       } else if (profile.goal === 'strength' || profile.goal === 'weight') {
         if (profile.groupSize === 'private') {
-          const strengthSenior = seniors.find((s) => s.slug === 'goknur') ?? seniors[0];
+          const strengthSenior = seniors.find((s) => s.slug === 'goknur-dipli') ?? seniors[0];
           recommendedInstructor = strengthSenior
             ? t('chatbot.rec.seniorTitle', { name: strengthSenior.name })
             : t('chatbot.rec.seniorFallback');

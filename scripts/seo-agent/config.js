@@ -100,7 +100,7 @@ export const config = {
     '/opening-offer/',
     '/opening-offer/nl/',
     '/blog/pt-7-moves-to-olympisch-stadion/',
-    '/blog/pt-7-moves-to-olympisch-stadion/nl/',
+    '/blog/verhuizing-olympisch-stadion-uitgesteld/',
   ],
 
   // The only files the agent may change (existing files only, never new ones). The workflow's open-pr job refuses any

@@ -40,6 +40,21 @@ if (missingRedirects.length) {
   process.exit(1);
 }
 
+// Moved pages (trainers' full-name addresses, Dutch blog slugs) are 301s to an address the database must also have:
+// every redirect lands on a page of this build, and none hides one (Hosting applies redirects before files).
+const livePaths = shellPaths.filter((p) => !(p in canonicalOverrides));
+const redirectMatches = (r, p) => (r.regex ? new RegExp(r.regex).test(p) : r.source === p);
+const deadEnds = firebaseRedirects.filter((r) => !shellPaths.includes(r.destination));
+const hidden = firebaseRedirects.flatMap((r) => livePaths.filter((p) => redirectMatches(r, p)).map((p) => `${p} (${r.regex ?? r.source})`));
+if (deadEnds.length || hidden.length) {
+  if (deadEnds.length) {
+    console.error(`✗ firebase.json redirects to pages this build doesn't have: ${deadEnds.map((r) => r.destination).join(', ')}`);
+  }
+  if (hidden.length) console.error(`✗ firebase.json redirects pages this build has: ${hidden.join(', ')}`);
+  console.error('  (A new trainer or Dutch blog slug in the database and these redirects must change together.)');
+  process.exit(1);
+}
+
 const manifest = {
   generatedAt: new Date().toISOString(),
   baseUrl: BASE_URL,

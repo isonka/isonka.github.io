@@ -99,7 +99,7 @@ export const business = {
     description:
       'Certified Pilates instructor with 15+ years of experience, specializing in Reformer Pilates, functional training, and pregnancy Pilates.',
     image: `${BASE_URL}/assets/images/elif.webp`,
-    url: `${BASE_URL}/trainer/elif/`,
+    url: `${BASE_URL}/trainer/elif-arzu-ogan/`,
     knowsAbout: [
       'Reformer Pilates',
       'Polestar Pilates',

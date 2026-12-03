@@ -173,7 +173,9 @@ async function equipment(e) {
 
 async function post(p) {
   return {
-    id: p.slug, slug: p.slug, title: p.title,
+    // slug: the post's id, the same in both languages; pageSlug: its address in this language (a Dutch post's own
+    // slug, or the post's slug when it has none: the page is then /blog/<slug>/nl/)
+    id: p.slug, slug: p.slug, pageSlug: p.pageSlug || p.slug, title: p.title,
     ...(p.seo.title ? { seoTitle: p.seo.title } : {}), // none: the site uses `${title} | PT7`
     excerpt: p.excerpt, content: await blogHtml(p.content, p.slug), author: p.author, date: day(p.date),
     ...(p.dateModified ? { dateModified: day(p.dateModified) } : {}),
@@ -183,6 +185,24 @@ async function post(p) {
     metaDescription: p.seo.description, keywords: p.seo.keywords,
     ...(p.faqs?.length ? { faqs: p.faqs } : {}),
   };
+}
+
+// English posts live at /blog/<slug>/. A Dutch post with its own slug lives at /blog/<dutch slug>/, so that slug may
+// not be any post's slug or another Dutch post's; without one it stays at /blog/<slug>/nl/. Returns the Dutch slugs
+// by post, for the site's language links (src/i18n/locale.ts), which can't load the posts themselves.
+function checkPageSlugs(en, nl) {
+  const own = new Set(en.map((p) => p.slug));
+  const seen = new Set();
+  const paths = [];
+  for (const p of en) if (p.pageSlug !== p.slug) throw new Error(`blog ${p.slug}: an English page slug (${p.pageSlug}) is not supported`);
+  for (const p of nl) {
+    if (p.pageSlug === p.slug) continue;
+    if (!SLUG.test(p.pageSlug)) throw new Error(`blog ${p.slug}: unusable Dutch slug ${JSON.stringify(p.pageSlug)}`);
+    if (own.has(p.pageSlug) || seen.has(p.pageSlug)) throw new Error(`blog ${p.slug}: Dutch slug ${p.pageSlug} is already taken`);
+    seen.add(p.pageSlug);
+    paths.push({ slug: p.slug, nl: p.pageSlug });
+  }
+  return paths;
 }
 
 async function fetchContent() {
@@ -209,6 +229,12 @@ async function fetchContent() {
   for (const kind of ['trainers', 'equipment', 'blog']) {
     if (slugs('en', kind) !== slugs('nl', kind)) fail(`${kind}: English and Dutch differ in items or order`);
   }
+  let blogPaths;
+  try {
+    blogPaths = checkPageSlugs(content.en.blog, content.nl.blog);
+  } catch (error) {
+    fail(error.message);
+  }
   fs.rmSync(OUT_DIR, { recursive: true, force: true });
   fs.mkdirSync(OUT_DIR, { recursive: true });
   for (const lang of LANGS) {
@@ -216,6 +242,7 @@ async function fetchContent() {
       fs.writeFileSync(path.join(OUT_DIR, `${kind}.${lang}.json`), `${JSON.stringify(content[lang][kind], null, 2)}\n`);
     }
   }
+  fs.writeFileSync(path.join(OUT_DIR, 'blog-paths.json'), `${JSON.stringify(blogPaths, null, 2)}\n`);
   console.log(
     `✓ site content from ${API_URL}: ${content.en.trainers.length} trainers, ${content.en.equipment.length} equipment, ` +
       `${content.en.blog.length} blog posts, ${images.size} images`,
@@ -239,7 +266,7 @@ function copyImages() {
 }
 
 // The blog filter, slug and image rules, for scripts/test/site-content.test.js
-export const rules = { BLOG_HTML, SLUG, SITE_IMAGE, IMAGE_TYPES };
+export const rules = { BLOG_HTML, SLUG, SITE_IMAGE, IMAGE_TYPES, checkPageSlugs };
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const command = process.argv[2];

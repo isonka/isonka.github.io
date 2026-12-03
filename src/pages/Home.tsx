@@ -78,14 +78,14 @@ const heroImages = [
 ];
 
 const trainers = [
-  { id: 'elif', to: '/trainer/elif/', src: '/assets/images/elif.webp', name: 'Elif Arzu Ogan' },
-  { id: 'goknur', to: '/trainer/goknur/', src: '/assets/images/goknur.webp', name: 'Göknur Dipli' },
-  { id: 'gokben', to: '/trainer/gokben/', src: '/assets/images/gokben.webp', name: 'Gökben Öztekin' },
-  { id: 'gulce', to: '/trainer/gulce/', src: '/assets/images/gulce.webp', name: 'Gülce Koç' },
-  { id: 'lal', to: '/trainer/lal/', src: '/assets/images/lal.webp', name: 'Lal Avgen' },
-  { id: 'nisan', to: '/trainer/nisan/', src: '/assets/images/nisan.webp', name: 'Nisan Atalay' },
-  { id: 'kelly', to: '/trainer/kelly/', src: '/assets/images/kelly.webp', name: 'Kelly Tin' },
-  { id: 'gamze', to: '/trainer/gamze/', src: '/assets/images/gamze.webp', name: 'E. Gamze Karadağ' },
+  { id: 'elif', to: '/trainer/elif-arzu-ogan/', src: '/assets/images/elif.webp', name: 'Elif Arzu Ogan' },
+  { id: 'goknur', to: '/trainer/goknur-dipli/', src: '/assets/images/goknur.webp', name: 'Göknur Dipli' },
+  { id: 'gokben', to: '/trainer/gokben-oztekin/', src: '/assets/images/gokben.webp', name: 'Gökben Öztekin' },
+  { id: 'gulce', to: '/trainer/gulce-koc/', src: '/assets/images/gulce.webp', name: 'Gülce Koç' },
+  { id: 'lal', to: '/trainer/lal-avgen/', src: '/assets/images/lal.webp', name: 'Lal Avgen' },
+  { id: 'nisan', to: '/trainer/nisan-atalay/', src: '/assets/images/nisan.webp', name: 'Nisan Atalay' },
+  { id: 'kelly', to: '/trainer/kelly-tin/', src: '/assets/images/kelly.webp', name: 'Kelly Tin' },
+  { id: 'gamze', to: '/trainer/gamze-karadag/', src: '/assets/images/gamze.webp', name: 'E. Gamze Karadağ' },
 ] as const;
 
 const REVIEW_KEYS = ['mara', 'lot', 'flaminia', 'maya', 'yesim', 'ayse'] as const;
