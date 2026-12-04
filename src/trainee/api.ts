@@ -86,13 +86,22 @@ export interface CertificateStatus {
   certificate: { number: string; credential: string; issuedAt?: string } | null;
 }
 
+/** One section of a practical exam: a section below the pass mark needs a retake (pt7-academy, 2026-12-05). */
+export interface SectionResult {
+  key: string;
+  title: string;
+  score: number; // 0-100, one decimal
+  retakeRequired: boolean;
+}
+
 export interface MyExam {
   _id: string;
   examDate: string;
-  overallScore: number;
   rubricName: string;
   attempt: number;
-  passed: boolean;
+  passMark: number; // per section
+  passed: boolean; // every section at the pass mark
+  sectionResults: SectionResult[];
 }
 
 export type EntryStatus = 'pending' | 'approved' | 'rejected';
@@ -240,12 +249,12 @@ export interface ExamReport {
   examDate: string;
   rubricName: string;
   courseLevel: string;
-  overallScore: number;
-  passMark: number;
-  passed: boolean;
+  passMark: number; // per section
+  passed: boolean; // every section at the pass mark
   attempt: number;
+  sectionResults: SectionResult[];
   report: {
-    summary: ReportTable; // rows: [section, weight, score]; the last row is the overall score
+    summary: ReportTable; // not shown: it carries weights and the overall score; sectionResults replaces it
     sections: { title: string; tables: ReportTable[]; comments: string }[];
     finalComments: string;
   };

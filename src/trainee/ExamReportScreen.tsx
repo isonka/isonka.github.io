@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ApiError, getExamReport, handleSessionError, type ExamReport, type ReportCell, type ReportTable, type SessionHandlers } from './api';
+import { SectionResults } from './SectionResults';
 import { s } from './strings';
 
-// One practical exam as the finished report, read-only: score against the pass mark, score per section, every rating and
+// One practical exam as the finished report, read-only: pass or retake per section (no overall score), every rating and
 // the examiner's comments. The same tables as the app and the PDF.
 
 const cell = (c: ReportCell | undefined) => (c === undefined || c === '' ? '-' : String(c));
@@ -76,9 +77,6 @@ export function ExamReportScreen({ id, handlers }: { id: string; handlers: Sessi
   }
   if (!exam) return <p role="status">{s.loading}</p>;
 
-  const score = Math.round(exam.overallScore);
-  const sections = exam.report.summary.rows.slice(0, -1); // the last row is the overall score, shown above
-
   return (
     <article>
       {back}
@@ -86,29 +84,15 @@ export function ExamReportScreen({ id, handlers }: { id: string; handlers: Sessi
       <h3 className="trainee-series-title">{exam.rubricName}</h3>
       <section className="trainee-card">
         <div className="trainee-score-row">
-          <strong>{score}</strong>
-          <span className="trainee-entry-meta">{s.report.outOf(exam.passMark)}</span>
           <span className={`trainee-badge ${exam.passed ? 'passed' : 'not-passed'}`}>{exam.passed ? s.overview.exams.passed : s.overview.exams.notPassed}</span>
+          <span className="trainee-entry-meta">{s.overview.exams.passMark(exam.passMark)}</span>
         </div>
-        <span className="trainee-progress trainee-progress-mark" aria-hidden="true">
-          <span style={{ width: `${Math.min(100, Math.max(0, score))}%` }} />
-          <i style={{ left: `${exam.passMark}%` }} />
-        </span>
         <p className="trainee-entry-meta trainee-spaced">{[exam.courseLevel, s.overview.exams.attempt(exam.attempt)].filter(Boolean).join(' · ')}</p>
       </section>
 
       <h3>{s.report.summary}</h3>
       <div className="trainee-card">
-        <dl className="trainee-rows">
-          {sections.map(([title, weight, value]) => (
-            <div key={String(title)}>
-              <dt>
-                {cell(title)} <span className="trainee-entry-meta">{s.report.weight(cell(weight))}</span>
-              </dt>
-              <dd>{cell(value)}</dd>
-            </div>
-          ))}
-        </dl>
+        <SectionResults sections={exam.sectionResults} />
       </div>
 
       {exam.report.sections.map((section) => (

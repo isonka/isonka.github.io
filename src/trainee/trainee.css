@@ -207,10 +207,11 @@ body {
 
 .trainee-exams li {
   display: grid;
-  grid-template-columns: 1fr auto auto;
+  grid-template-columns: 1fr auto;
   grid-template-areas:
-    'name badge score'
-    'meta badge score';
+    'name badge'
+    'meta badge'
+    'sections sections';
   align-items: center;
   column-gap: 12px;
   padding: 12px 0;
@@ -252,10 +253,19 @@ body {
   color: var(--ink);
 }
 
-.trainee-score {
-  grid-area: score;
-  font-size: var(--text-caption);
-  color: var(--muted);
+.trainee-exam-sections {
+  grid-area: sections;
+}
+
+.trainee-section-results dt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.trainee-badge.trainee-retake {
+  padding: 2px 10px;
 }
 
 .trainee-nav {
@@ -938,13 +948,6 @@ body {
 }
 
 @media (max-width: 520px) {
-  .trainee-exams li {
-    grid-template-columns: 1fr auto;
-    grid-template-areas:
-      'name badge'
-      'meta score';
-  }
-
   .trainee-log-picker {
     grid-template-columns: minmax(0, 1fr);
   }
