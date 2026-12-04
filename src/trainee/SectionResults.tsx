@@ -3,10 +3,11 @@ import { s } from './strings';
 
 // A practical exam's result per section: its score, and "Retake required" when it is below the pass mark.
 // No overall score (owner, 2026-12-05).
-export function SectionResults({ sections, className = '' }: { sections: SectionResult[]; className?: string }) {
+// `sections` may be missing from an API version older than 2026-12-05 (a rollback): then nothing is listed.
+export function SectionResults({ sections, className = '' }: { sections: SectionResult[] | undefined; className?: string }) {
   return (
     <dl className={`trainee-rows trainee-section-results ${className}`.trim()}>
-      {sections.map((section) => (
+      {(sections ?? []).map((section) => (
         <div key={section.key}>
           <dt>
             {section.title}
