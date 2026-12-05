@@ -118,11 +118,12 @@ export const s = {
   report: {
     notFound: 'This exam report is not available.',
     eyebrow: (date: string) => `Practical exam · ${date}`,
-    outOf: (passMark: number) => `out of 100 · pass mark ${passMark}`,
-    summary: 'Score summary',
-    weight: (weight: string) => `Weight ${weight}`,
+    summary: 'Score per section',
     examinerComments: "Examiner's comments",
     finalComments: 'Final comments',
+    rating: (value: number, max: number) => `${value} out of ${max}`,
+    yes: 'Yes',
+    no: 'No',
   },
   assessment: {
     title: 'Exercise assessment',
@@ -234,7 +235,10 @@ export const s = {
       attempt: (n: number) => (n <= 1 ? 'First attempt' : `Retake ${n - 1}`),
       passed: 'Passed',
       notPassed: 'Not passed',
-      score: (score: number) => `Score ${score.toFixed(1)}`,
+      // Practical exams: every section needs the pass mark; a section below it is taken again
+      retakeRequired: 'Retake required',
+      passMark: (mark: number) => `Pass mark ${mark} per section`,
+      sectionScore: (score: number) => score.toFixed(1),
     },
   },
 };

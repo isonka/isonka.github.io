@@ -22,6 +22,7 @@ import { AssessmentResults, TheoryRow, ToDo } from './ExamSummaries';
 import { LibraryScreen } from './LibraryScreen';
 import { LogbookScreen } from './LogbookScreen';
 import { ObservationsScreen } from './ObservationsScreen';
+import { SectionResults } from './SectionResults';
 import { currentHash, examHref, routeOf, subscribeToRoute } from './route';
 import { s } from './strings';
 import { TheoryScreen } from './TheoryScreen';
@@ -399,7 +400,7 @@ function Overview({ onEnded, onPasswordRequired }: SessionHandlers) {
                   <span className={`trainee-badge ${exam.passed ? 'passed' : 'not-passed'}`}>
                     {exam.passed ? s.overview.exams.passed : s.overview.exams.notPassed}
                   </span>
-                  <span className="trainee-score">{s.overview.exams.score(exam.overallScore)}</span>
+                  <SectionResults sections={exam.sectionResults} passMark={exam.passMark} className="trainee-exam-sections" />
                 </li>
               ))}
             </ul>

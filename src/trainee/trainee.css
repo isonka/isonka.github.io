@@ -207,10 +207,11 @@ body {
 
 .trainee-exams li {
   display: grid;
-  grid-template-columns: 1fr auto auto;
+  grid-template-columns: 1fr auto;
   grid-template-areas:
-    'name badge score'
-    'meta badge score';
+    'name badge'
+    'meta badge'
+    'sections sections';
   align-items: center;
   column-gap: 12px;
   padding: 12px 0;
@@ -252,10 +253,140 @@ body {
   color: var(--ink);
 }
 
-.trainee-score {
-  grid-area: score;
-  font-size: var(--text-caption);
-  color: var(--muted);
+.trainee-exam-sections {
+  grid-area: sections;
+}
+
+.trainee-section-results {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trainee-section-results li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 6px 16px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+.trainee-section-results li:first-child {
+  border-top: none;
+}
+
+.trainee-section-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--ink);
+}
+
+.trainee-section-score {
+  align-self: start;
+  font-weight: var(--font-weight-medium);
+  color: var(--ink);
+}
+
+.trainee-section-results .trainee-meter {
+  grid-column: 1 / -1;
+}
+
+/* A 0-100 score as a bar, with an optional pass-mark line (ReportVisuals.tsx). */
+.trainee-meter {
+  position: relative;
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--ground-stone);
+}
+
+.trainee-meter > span {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--gold);
+}
+
+.trainee-meter.below > span {
+  background: var(--trainee-error);
+}
+
+.trainee-meter > i {
+  position: absolute;
+  top: -4px;
+  width: 2px;
+  height: 16px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--ink);
+}
+
+/* A rating as five dots, with the number beside them. */
+.trainee-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.trainee-rating > span:not(.trainee-rating-text) {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid var(--muted);
+  box-sizing: border-box;
+}
+
+.trainee-rating > span.on {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.trainee-rating-text {
+  margin-left: 6px;
+  min-width: 2.2em;
+  text-align: right;
+}
+
+/* A checklist item: a tick or a cross, and the word. */
+.trainee-tick {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.trainee-tick svg {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.trainee-tick.yes svg {
+  color: var(--gold-text);
+}
+
+.trainee-tick.no {
+  color: var(--trainee-error);
+}
+
+.trainee-exercise-score {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.trainee-exercise-score .trainee-meter {
+  width: 96px;
+}
+
+.trainee-badge.trainee-retake {
+  padding: 2px 10px;
 }
 
 .trainee-nav {
@@ -938,13 +1069,6 @@ body {
 }
 
 @media (max-width: 520px) {
-  .trainee-exams li {
-    grid-template-columns: 1fr auto;
-    grid-template-areas:
-      'name badge'
-      'meta score';
-  }
-
   .trainee-log-picker {
     grid-template-columns: minmax(0, 1fr);
   }
