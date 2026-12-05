@@ -400,7 +400,7 @@ function Overview({ onEnded, onPasswordRequired }: SessionHandlers) {
                   <span className={`trainee-badge ${exam.passed ? 'passed' : 'not-passed'}`}>
                     {exam.passed ? s.overview.exams.passed : s.overview.exams.notPassed}
                   </span>
-                  <SectionResults sections={exam.sectionResults} className="trainee-exam-sections" />
+                  <SectionResults sections={exam.sectionResults} passMark={exam.passMark} className="trainee-exam-sections" />
                 </li>
               ))}
             </ul>

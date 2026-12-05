@@ -121,6 +121,9 @@ export const s = {
     summary: 'Score per section',
     examinerComments: "Examiner's comments",
     finalComments: 'Final comments',
+    rating: (value: number, max: number) => `${value} out of ${max}`,
+    yes: 'Yes',
+    no: 'No',
   },
   assessment: {
     title: 'Exercise assessment',
