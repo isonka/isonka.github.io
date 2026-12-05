@@ -23,7 +23,7 @@ jobs:
       pages: read # Setup Pages reads the site's settings; no sign-in token here
     steps:
       - name: Checkout
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # No caches in this job: the weekly SEO workflow runs agent-edited code on main's cache scope, so anything
       # restored here could have been written there (seo-weekly.yml)
@@ -161,7 +161,7 @@ jobs:
       DEPLOY_ACCOUNT: website-deploy@pt7-academy.iam.gserviceaccount.com
     steps:
       # Root files (firebase.json among them) and tools/firebase-cli only
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           sparse-checkout: tools/firebase-cli
           persist-credentials: false
@@ -287,7 +287,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           sparse-checkout: scripts/indexnow.js
           sparse-checkout-cone-mode: false
